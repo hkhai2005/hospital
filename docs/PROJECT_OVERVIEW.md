@@ -26,7 +26,7 @@ Tại nhiều phòng khám vừa và nhỏ, việc tiếp nhận đăng ký khá
 1. **Số hóa quy trình đặt lịch khám:** Cho phép bệnh nhân chủ động tìm bác sĩ theo chuyên khoa, xem khung giờ còn trống và đặt lịch trực tuyến theo từng bước rõ ràng.
 2. **Kiểm soát chặt chẽ lịch khám:** Ngăn chặn trùng lịch bác sĩ ở tầng backend, kiểm tra khung giờ làm việc cấu hình, kiểm tra trạng thái hoạt động của bác sĩ và tài khoản bệnh nhân.
 3. **Chuẩn hóa công tác quản trị phòng khám:** Cung cấp giao diện quản trị trực quan cho Admin và Nhân viên (Staff) để quản lý bệnh nhân, bác sĩ, chuyên khoa, lịch khám, hồ sơ bệnh án, tài khoản và báo cáo thống kê.
-4. **Đảm bảo tính thực tế và dễ bảo trì:** Xây dựng bằng PHP thuần theo mô hình MVC đơn giản, kết hợp PDO Prepared Statements và cơ sở dữ liệu MySQL/MariaDB chuẩn hóa, dễ hiểu và dễ mở rộng.
+4. **Đảm bảo tính thực tế và dễ bảo trì:** Xây dựng bằng PHP thuần theo mô hình MVC đơn giản, kết hợp **MySQLi (`new mysqli`) + Prepared Statements** và cơ sở dữ liệu MySQL/MariaDB chuẩn hóa, dễ hiểu và dễ mở rộng.
 
 ---
 
@@ -48,7 +48,7 @@ Tại nhiều phòng khám vừa và nhỏ, việc tiếp nhận đăng ký khá
 ### 4.1. Trong phạm vi (In-Scope)
 - 2 phân hệ giao diện độc lập: **Phân hệ Bệnh nhân (`/`)** và **Phân hệ Quản trị (`/admin`)**.
 - Xác thực & phân quyền theo vai trò (Role-Based Access Control: `admin`, `staff`, `patient`) với Session bảo mật, `password_hash`/`password_verify`, và CSRF token.
-- CRUD đầy đủ kết nối trực tiếp MySQL qua PDO cho: Bệnh nhân, Bác sĩ & Lịch làm việc bác sĩ, Chuyên khoa, Lịch khám, Hồ sơ bệnh án, Tài khoản, Cài đặt phòng khám.
+- CRUD đầy đủ kết nối trực tiếp MySQL qua **MySQLi (`$conn = new mysqli(...)`)** cho: Bệnh nhân, Bác sĩ & Lịch làm việc bác sĩ, Chuyên khoa, Lịch khám, Hồ sơ bệnh án, Tài khoản, Cài đặt phòng khám.
 - Nghiệp vụ lõi: Kiểm tra trùng lịch khám, quản lý lịch theo ngày/tuần/tháng/bác sĩ/bệnh nhân, quy trình đặt lịch 6 bước, xuất báo cáo CSV, biểu đồ trực quan với Chart.js.
 - Bộ tài liệu đầy đủ phục vụ báo cáo và bảo vệ đồ án.
 
@@ -67,7 +67,7 @@ Tại nhiều phòng khám vừa và nhỏ, việc tiếp nhận đăng ký khá
 | :--- | :--- | :--- |
 | **Backend** | PHP 8.x thuần (kiểm thử trên PHP 8.4) | Xử lý nghiệp vụ theo mô hình MVC đơn giản, không dùng framework |
 | **Cơ sở dữ liệu** | MySQL / MariaDB 10.11 (XAMPP) | Lưu trữ dữ liệu quan hệ chuẩn hóa (`cliniccare_db`) |
-| **Truy vấn DB** | PHP PDO (Prepared Statements) | Kết nối an toàn, chống SQL Injection |
+| **Truy vấn DB** | PHP MySQLi (`new mysqli` + Prepared Statements) | Kết nối chung qua biến `$conn`, dùng `prepare`, `bind_param`, `execute` chống SQL Injection |
 | **Frontend** | HTML5, CSS3, JavaScript (ES6+) | Xây dựng giao diện và tương tác người dùng |
 | **UI Framework** | Bootstrap 5 & Bootstrap Icons | Thiết kế responsive, component nhất quán |
 | **Biểu đồ** | Chart.js | Biểu đồ thống kê lượt khám, trạng thái, bệnh nhân mới |
@@ -90,12 +90,12 @@ hospital/ (ClinicCare)
 │
 ├── config/
 │   ├── config.php                # Cấu hình chung (BASE_URL, timezone, session, upload)
-│   └── database.php              # Kết nối PDO Singleton tới cliniccare_db
+│   └── database.php              # Kết nối MySQLi ($conn = new mysqli(...)) tới cliniccare_db, charset utf8mb4
 │
 ├── app/
-│   ├── helpers/                  # Hàm hỗ trợ (auth, csrf, flash, validator, formatter, upload)
+│   ├── helpers/                  # Hàm hỗ trợ (helpers.php, db_helpers.php cho MySQLi Prepared Statements)
 │   ├── middleware/               # Kiểm tra đăng nhập & phân quyền (AuthMiddleware, RoleMiddleware)
-│   ├── models/                   # Tương tác MySQL qua PDO (User, Patient, Doctor, Specialty, Schedule, Appointment, MedicalRecord, Setting)
+│   ├── models/                   # Tương tác MySQL qua MySQLi $conn (User, Patient, Doctor, Specialty, Schedule, Appointment, MedicalRecord, Setting)
 │   ├── services/                 # Xử lý nghiệp vụ lõi (AppointmentService, SlotService, ReportService)
 │   ├── controllers/              # Điều phối Request -> Service/Model -> View
 │   │   ├── AuthController.php

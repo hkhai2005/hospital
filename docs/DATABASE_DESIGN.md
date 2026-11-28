@@ -337,12 +337,32 @@ Lưu trữ thông tin đăng nhập và phân quyền cho Admin, Staff và Patie
 
 ---
 
-## 5. Kế hoạch dữ liệu mẫu (Phase 3)
+## 5. Phương thức kết nối MySQLi (`$conn`)
 
-Dữ liệu mẫu sẽ được tích hợp sẵn trong `database/cliniccare_db.sql` với tính nhất quán hoàn toàn (dữ liệu giả lập 100%, không dùng thông tin người thật):
-- **Tài khoản (`users`):** 1 Admin, 2 Staff, 15 Bệnh nhân (mật khẩu đã hash bằng `PASSWORD_BCRYPT`).
-- **Chuyên khoa (`specialties`):** 8 chuyên khoa (Nội tổng quát, Tim mạch, Da liễu, Nhi khoa, Tai mũi họng, Cơ xương khớp, Mắt, Răng hàm mặt).
-- **Bác sĩ (`doctors`):** 10 bác sĩ phân bổ đều cho 8 chuyên khoa, kèm ảnh đại diện sạch và thông tin kinh nghiệm/trình độ.
-- **Lịch làm việc (`doctor_schedules`):** Lịch ca sáng/chiều cho cả 10 bác sĩ từ Thứ 2 đến Thứ 7.
-- **Lịch khám (`appointments`):** 28–30 lịch khám trải đều nhiều tháng gần đây, hôm nay và những ngày sắp tới với đủ 6 trạng thái (`pending`, `confirmed`, `in_progress`, `completed`, `cancelled`, `no_show`), đảm bảo không trùng lịch.
-- **Hồ sơ bệnh án (`medical_records`):** 12–15 hồ sơ bệnh án giả lập gắn khớp chính xác với các lịch khám đã hoàn thành.
+Toàn bộ hệ thống sử dụng **PHP MySQLi hướng đối tượng (`new mysqli`)**, không sử dụng PDO:
+
+- **Tệp kết nối trung tâm:** `config/database.php`
+  ```php
+  $servername = 'localhost';
+  $username   = 'root';
+  $password   = '';
+  $dbname     = 'cliniccare_db';
+  $conn = new mysqli($servername, $username, $password, $dbname);
+  $conn->set_charset('utf8mb4');
+  ```
+- **Sử dụng thống nhất:** Mọi tệp PHP thao tác cơ sở dữ liệu đều nạp chung biến `$conn` thông qua `require_once` và thực thi truy vấn có tham số bằng **MySQLi Prepared Statements** (`$conn->prepare()`, `bind_param()`, `execute()`) thông qua bộ trợ giúp `app/helpers/db_helpers.php`.
+- **Xử lý lỗi an toàn:** Lỗi kỹ thuật chỉ ghi vào `error_log()`, không để lộ thông tin cấu hình hay câu truy vấn lên giao diện người dùng.
+
+---
+
+## 6. Dữ liệu mẫu đã xây dựng (`database/cliniccare_db.sql`)
+
+Tệp `database/cliniccare_db.sql` đã tích hợp đầy đủ schema (8 bảng, khóa ngoại, index, ràng buộc `CHECK`) và dữ liệu giả lập nhất quán 100%:
+- **Tài khoản (`users`):** 18 bản ghi — 1 Admin (`admin`), 2 Staff (`staff_lan`, `staff_hung`), 15 Bệnh nhân (14 hoạt động, 1 bị khóa `dinhtrongnghia`). Tất cả mật khẩu được hash bằng `PASSWORD_BCRYPT`.
+- **Bệnh nhân (`patients`):** 15 hồ sơ (`BN0001` – `BN0015`) gắn 1-1 với 15 tài khoản bệnh nhân.
+- **Chuyên khoa (`specialties`):** 8 chuyên khoa (`CK01` – `CK08`).
+- **Bác sĩ (`doctors`):** 10 bác sĩ (`BS001` – `BS010`, gồm 9 hoạt động và 1 tạm ngừng `BS010` để kiểm thử nghiệp vụ).
+- **Lịch làm việc (`doctor_schedules`):** 87 ca làm việc định kỳ (Thứ 2 – Thứ 7, ca sáng & ca chiều, slot 30 phút).
+- **Lịch khám (`appointments`):** 28 lịch khám trải đều 5 tháng gần đây, hôm nay (`CURDATE()`) và những ngày sắp tới với đủ 6 trạng thái (`pending`, `confirmed`, `in_progress`, `completed`, `cancelled`, `no_show`), đảm bảo 0 xung đột khung giờ bác sĩ.
+- **Hồ sơ bệnh án (`medical_records`):** 12 hồ sơ bệnh án giả lập (`BA2026-0001` – `BA2026-0012`) gắn 1-1 chính xác với 12 lịch khám đã hoàn thành.
+- **Cấu hình phòng khám (`clinic_settings`):** 10 khóa cấu hình (thông tin phòng khám, khung giờ làm việc 08:00–17:30, nghỉ trưa 12:00–13:30, slot 30 phút, hạn hủy lịch 2 giờ).

@@ -66,12 +66,16 @@
 ## 3. Yêu cầu phi chức năng (Non-Functional Requirements)
 
 ### 3.1. Bảo mật (Mức đồ án học tập)
-- **Chống SQL Injection:** 100% truy vấn sử dụng PDO Prepared Statements với tham số bind (`?` hoặc `:param`), tắt `PDO::ATTR_EMULATE_PREPARES`.
+- **Chống SQL Injection:** 100% truy vấn sử dụng **MySQLi Prepared Statements** (`$conn->prepare()`, `bind_param()`, `execute()`) thông qua biến kết nối chung `$conn`. Không sử dụng PDO và không nối chuỗi biến người dùng trực tiếp vào câu SQL.
+- **Phân quyền truy cập từng trang (RBAC):** Kiểm tra đăng nhập và vai trò (`admin`, `staff`, `patient`) ở backend cho từng trang; chặn bệnh nhân vào `/admin/*`, chặn `staff` vào module Quản lý tài khoản và Cài đặt hệ thống.
+- **Cô lập dữ liệu bệnh nhân:** Tuyệt đối không cho bệnh nhân xem, sửa hoặc hủy lịch khám / hồ sơ bệnh án của bệnh nhân khác (mọi truy vấn bệnh nhân đều ràng buộc `WHERE patient_id = ?` theo tài khoản đang đăng nhập).
+- **Kiểm tra dữ liệu trước khi INSERT, UPDATE và DELETE:** Validate kiểu dữ liệu, định dạng, độ dài, giá trị hợp lệ, tồn tại bản ghi tham chiếu, trùng lặp (username/email/lịch khám) và ràng buộc toàn vẹn khóa ngoại ở backend trước mọi thao tác ghi/xóa.
 - **Bảo mật mật khẩu:** Sử dụng `password_hash($password, PASSWORD_DEFAULT)` và `password_verify()`. Tuyệt đối không lưu plain text.
 - **Chống XSS:** Mọi dữ liệu hiển thị ra HTML phải đi qua hàm helper `e($str)` (`htmlspecialchars(..., ENT_QUOTES, 'UTF-8')`).
 - **Chống CSRF:** Mọi form POST thay đổi dữ liệu đều gắn CSRF token trong session và kiểm tra ở backend.
 - **An toàn Session:** Cấu hình cookie `httponly`, `samesite=Lax`, gọi `session_regenerate_id(true)` sau khi đăng nhập thành công.
 - **Upload file an toàn:** Chỉ cho phép upload ảnh `jpg`, `jpeg`, `png`, `webp`; kiểm tra MIME type thực tế bằng `finfo`, giới hạn dung lượng (tối đa 2MB), đổi tên file ngẫu nhiên trước khi lưu vào `uploads/doctors/`.
+- **An toàn thông tin kết nối:** Không hiển thị mật khẩu, tài khoản DB hay stack trace SQL ra giao diện người dùng khi xảy ra lỗi kết nối/truy vấn.
 
 ### 3.2. Hiệu năng & Khả năng sử dụng
 - Thời gian phản hồi các trang danh sách/tìm kiếm dưới 1 giây trên môi trường localhost XAMPP.

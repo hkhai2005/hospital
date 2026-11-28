@@ -3,7 +3,7 @@
  * ClinicCare - Tầng dữ liệu Demo có cấu trúc (Phase 2)
  *
  * Mọi cấu trúc mảng và tên trường đều khớp chính xác với thiết kế MySQL (cliniccare_db)
- * để Phase 3 chỉ cần thay bằng các lớp PDO Model mà không phải chỉnh sửa lại tầng View.
+ * để các giai đoạn tiếp theo chỉ cần thay bằng các lớp MySQLi Model (dùng $conn) mà không phải chỉnh sửa lại tầng View.
  */
 
 class DemoDataProvider

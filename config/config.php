@@ -38,4 +38,5 @@ define('APP_VERSION', '1.0.0');
 
 // Nạp thư viện helper dùng chung
 require_once APP_PATH . '/helpers/helpers.php';
+require_once APP_PATH . '/helpers/db_helpers.php';
 require_once APP_PATH . '/data/DemoDataProvider.php';
