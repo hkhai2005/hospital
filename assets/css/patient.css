@@ -1,0 +1,389 @@
+/* ==========================================================================
+   ClinicCare Patient Frontend & Portal Styles
+   ========================================================================== */
+
+.cc-patient-body {
+  background: #FFFFFF;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.cc-portal-body {
+  background: var(--cc-bg);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Top Navbar */
+.cc-public-navbar {
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--cc-border);
+  padding: 12px 0;
+}
+
+.cc-public-navbar .nav-link {
+  color: var(--cc-text-secondary);
+  font-weight: 500;
+  font-size: 14.5px;
+  padding: 8px 14px !important;
+  border-radius: 8px;
+}
+
+.cc-public-navbar .nav-link:hover,
+.cc-public-navbar .nav-link.active {
+  color: var(--cc-primary);
+  background: var(--cc-primary-soft);
+}
+
+/* Hero Section */
+.cc-hero {
+  background: linear-gradient(180deg, #F0F7FF 0%, #FFFFFF 100%);
+  padding: 64px 0 72px;
+  border-bottom: 1px solid #EBF2FC;
+}
+
+.cc-hero-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #FFFFFF;
+  border: 1px solid #DBEAFE;
+  color: var(--cc-primary);
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 20px;
+  box-shadow: var(--cc-shadow-xs);
+}
+
+.cc-hero-title {
+  font-size: clamp(30px, 4vw, 44px);
+  font-weight: 800;
+  color: var(--cc-dark-blue);
+  line-height: 1.18;
+  letter-spacing: -0.025em;
+  margin-bottom: 18px;
+}
+
+.cc-hero-title span {
+  color: var(--cc-primary);
+}
+
+.cc-hero-image-wrap {
+  position: relative;
+}
+
+.cc-hero-image {
+  width: 100%;
+  border-radius: 20px;
+  box-shadow: var(--cc-shadow-lg);
+  border: 4px solid #FFFFFF;
+  object-fit: cover;
+  aspect-ratio: 4 / 3;
+}
+
+.cc-hero-float-card {
+  position: absolute;
+  bottom: 18px;
+  left: -18px;
+  background: #FFFFFF;
+  border: 1px solid var(--cc-border);
+  border-radius: 14px;
+  padding: 12px 16px;
+  box-shadow: var(--cc-shadow-md);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Section Helpers */
+.cc-section {
+  padding: 72px 0;
+}
+
+.cc-section-subtle {
+  background: var(--cc-bg);
+}
+
+.cc-section-badge {
+  display: inline-block;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--cc-primary);
+  background: var(--cc-primary-soft);
+  padding: 5px 12px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
+
+.cc-section-title {
+  font-size: clamp(24px, 3vw, 32px);
+  font-weight: 700;
+  color: var(--cc-dark-blue);
+  letter-spacing: -0.02em;
+  margin-bottom: 10px;
+}
+
+/* Specialty Card */
+.cc-specialty-card {
+  background: #FFFFFF;
+  border: 1px solid var(--cc-border);
+  border-radius: 14px;
+  padding: 22px;
+  height: 100%;
+  transition: all 0.2s ease;
+}
+
+.cc-specialty-card:hover {
+  border-color: #93C5FD;
+  box-shadow: var(--cc-shadow-md);
+  transform: translateY(-3px);
+}
+
+.cc-specialty-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: var(--cc-primary-soft);
+  color: var(--cc-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  margin-bottom: 14px;
+}
+
+/* Doctor Card */
+.cc-doctor-card {
+  background: #FFFFFF;
+  border: 1px solid var(--cc-border);
+  border-radius: 14px;
+  overflow: hidden;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  transition: all 0.2s ease;
+}
+
+.cc-doctor-card:hover {
+  border-color: #93C5FD;
+  box-shadow: var(--cc-shadow-md);
+  transform: translateY(-3px);
+}
+
+.cc-doctor-photo-box {
+  background: #F4F9FF;
+  padding: 24px 20px 16px;
+  text-align: center;
+  border-bottom: 1px solid #EEF2F7;
+}
+
+.cc-doctor-photo {
+  width: 108px;
+  height: 108px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid #FFFFFF;
+  box-shadow: var(--cc-shadow-sm);
+}
+
+/* Process Step Card */
+.cc-step-num {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: var(--cc-primary);
+  color: #FFFFFF;
+  font-weight: 700;
+  font-size: 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 14px;
+}
+
+/* Booking 6-Step Flow */
+.cc-booking-stepper {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.cc-booking-step-pill {
+  background: #FFFFFF;
+  border: 1px solid var(--cc-border);
+  border-radius: 10px;
+  padding: 10px 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--cc-text-muted);
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.cc-booking-step-pill .step-idx {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #F1F5F9;
+  color: var(--cc-text-muted);
+  font-weight: 700;
+  font-size: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.cc-booking-step-pill.active {
+  border-color: var(--cc-primary);
+  background: var(--cc-primary-soft);
+  color: var(--cc-primary);
+  font-weight: 600;
+}
+
+.cc-booking-step-pill.active .step-idx {
+  background: var(--cc-primary);
+  color: #FFFFFF;
+}
+
+.cc-booking-step-pill.completed {
+  border-color: #86EFAC;
+  background: #F0FDF4;
+  color: #15803D;
+}
+
+.cc-booking-step-pill.completed .step-idx {
+  background: var(--cc-success);
+  color: #FFFFFF;
+}
+
+.cc-select-card {
+  border: 1.5px solid var(--cc-border);
+  border-radius: 12px;
+  padding: 14px 16px;
+  cursor: pointer;
+  background: #FFFFFF;
+  transition: all 0.16s ease;
+  height: 100%;
+}
+
+.cc-select-card:hover {
+  border-color: #93C5FD;
+  background: #F8FBFF;
+}
+
+.cc-select-card.selected {
+  border-color: var(--cc-primary);
+  background: var(--cc-primary-soft);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.cc-slot-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(126px, 1fr));
+  gap: 10px;
+}
+
+.cc-slot-btn {
+  border: 1.5px solid #BFDBFE;
+  background: #FFFFFF;
+  color: var(--cc-dark-blue);
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 13.5px;
+  font-weight: 600;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.cc-slot-btn:hover:not(:disabled) {
+  border-color: var(--cc-primary);
+  background: var(--cc-primary-soft);
+  color: var(--cc-primary);
+}
+
+.cc-slot-btn.selected {
+  background: var(--cc-primary);
+  border-color: var(--cc-primary);
+  color: #FFFFFF;
+}
+
+.cc-slot-btn:disabled {
+  background: #F1F5F9;
+  border-color: #E2E8F0;
+  color: #94A3B8;
+  cursor: not-allowed;
+  text-decoration: line-through;
+}
+
+/* Patient Portal Sub-Nav */
+.cc-portal-nav {
+  background: #FFFFFF;
+  border: 1px solid var(--cc-border);
+  border-radius: 12px;
+  padding: 10px;
+}
+
+.cc-portal-nav .nav-link {
+  color: var(--cc-text-secondary);
+  font-weight: 500;
+  padding: 10px 14px;
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 4px;
+}
+
+.cc-portal-nav .nav-link:hover {
+  background: var(--cc-surface-subtle);
+  color: var(--cc-dark-blue);
+}
+
+.cc-portal-nav .nav-link.active {
+  background: var(--cc-primary-soft);
+  color: var(--cc-primary);
+  font-weight: 600;
+}
+
+/* Footer */
+.cc-footer {
+  background: #0F2947;
+  color: #CBD5E1;
+  padding: 56px 0 28px;
+  margin-top: auto;
+}
+
+.cc-footer h6 {
+  color: #FFFFFF;
+  font-weight: 600;
+  margin-bottom: 14px;
+}
+
+.cc-footer a {
+  color: #CBD5E1;
+  font-size: 14px;
+}
+
+.cc-footer a:hover {
+  color: #FFFFFF;
+}
+
+@media (max-width: 991.98px) {
+  .cc-hero-float-card {
+    position: static;
+    margin-top: 14px;
+  }
+  .cc-booking-stepper {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 460" fill="none">
+  <rect width="640" height="460" rx="24" fill="#EFF6FF"/>
+  <circle cx="560" cy="80" r="90" fill="#DBEAFE" fill-opacity="0.7"/>
+  <circle cx="70" cy="390" r="80" fill="#CCFBF1" fill-opacity="0.7"/>
+  <!-- Clinic Building Illustration -->
+  <rect x="110" y="96" width="420" height="296" rx="20" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+  <rect x="110" y="96" width="420" height="58" rx="20" fill="#2563EB"/>
+  <rect x="110" y="132" width="420" height="22" fill="#2563EB"/>
+  <circle cx="148" cy="125" r="14" fill="#FFFFFF" fill-opacity="0.2"/>
+  <rect x="145" y="117" width="6" height="16" rx="1.5" fill="#FFFFFF"/>
+  <rect x="140" y="122" width="16" height="6" rx="1.5" fill="#FFFFFF"/>
+  <rect x="176" y="117" width="140" height="10" rx="5" fill="#FFFFFF" fill-opacity="0.9"/>
+  <rect x="176" y="133" width="90" height="6" rx="3" fill="#BFDBFE"/>
+  <!-- Interior Cards -->
+  <rect x="138" y="178" width="174" height="90" rx="14" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
+  <circle cx="172" cy="212" r="18" fill="#DBEAFE"/>
+  <path d="M164 212 H180 M172 204 V220" stroke="#2563EB" stroke-width="3" stroke-linecap="round"/>
+  <rect x="200" y="200" width="90" height="9" rx="4.5" fill="#163B65"/>
+  <rect x="200" y="216" width="66" height="7" rx="3.5" fill="#94A3B8"/>
+  <rect x="154" y="244" width="142" height="10" rx="5" fill="#E2E8F0"/>
+  <rect x="154" y="244" width="98" height="10" rx="5" fill="#2563EB"/>
+
+  <rect x="328" y="178" width="174" height="90" rx="14" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
+  <circle cx="362" cy="212" r="18" fill="#CCFBF1"/>
+  <path d="M354 212 L360 218 L371 205" stroke="#0D9488" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="390" y="200" width="92" height="9" rx="4.5" fill="#163B65"/>
+  <rect x="390" y="216" width="60" height="7" rx="3.5" fill="#94A3B8"/>
+  <rect x="344" y="244" width="142" height="10" rx="5" fill="#E2E8F0"/>
+  <rect x="344" y="244" width="118" height="10" rx="5" fill="#0D9488"/>
+
+  <!-- Schedule Row -->
+  <rect x="138" y="284" width="364" height="84" rx="14" fill="#F0F7FF" stroke="#BFDBFE" stroke-width="1.5"/>
+  <rect x="158" y="302" width="110" height="10" rx="5" fill="#163B65"/>
+  <rect x="158" y="320" width="210" height="7" rx="3.5" fill="#64748B"/>
+  <rect x="158" y="338" width="150" height="7" rx="3.5" fill="#94A3B8"/>
+  <rect x="392" y="308" width="92" height="34" rx="9" fill="#2563EB"/>
+  <rect x="412" y="321" width="52" height="8" rx="4" fill="#FFFFFF"/>
+</svg>

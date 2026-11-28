@@ -1,0 +1,19 @@
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Logs & Cache
+*.log
+/tmp/
+
+# Local overrides
+/config/local.php
+.env
+
+# Uploaded user files (keep directory structure)
+/uploads/doctors/*
+!/uploads/doctors/.gitkeep
+/uploads/patients/*
+!/uploads/patients/.gitkeep

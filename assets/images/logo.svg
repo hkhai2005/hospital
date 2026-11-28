@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 48" fill="none">
+  <rect x="2" y="4" width="40" height="40" rx="11" fill="#2563EB"/>
+  <rect x="18" y="13" width="8" height="22" rx="2.5" fill="#FFFFFF"/>
+  <rect x="11" y="20" width="22" height="8" rx="2.5" fill="#FFFFFF"/>
+  <circle cx="35" cy="11" r="4.5" fill="#0D9488" stroke="#FFFFFF" stroke-width="2"/>
+  <text x="53" y="29" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="22" font-weight="700" fill="#163B65" letter-spacing="-0.4">Clinic<tspan fill="#2563EB">Care</tspan></text>
+  <text x="54" y="42" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="9.5" font-weight="500" fill="#64748B" letter-spacing="0.4">SMART HEALTHCARE CLINIC</text>
+</svg>
